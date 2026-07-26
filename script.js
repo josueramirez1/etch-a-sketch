@@ -2,10 +2,15 @@ const sketchContainer = document.querySelector(".sketch-container");
 const changeGridBtn = document.querySelector(".change-grid-btn");
 
 function createGrid() {
-  for (let i = 0; i <= 16 * 16; i++) {
-    const div = document.createElement("div");
-    div.classList.add("box");
-    sketchContainer.appendChild(div);
+  for (let i = 0; i < 16; i++) {
+    const row = document.createElement("div");
+    for (let j = 0; j < 16; j++) {
+      const box = document.createElement("div");
+      box.classList.add("box");
+      row.appendChild(box);
+    }
+    row.classList.add("row");
+    sketchContainer.appendChild(row);
   }
 }
 
@@ -28,9 +33,14 @@ document.addEventListener("mouseover", (e) => {
 changeGridBtn.addEventListener("click", () => {
   let input = changeGrid();
   [...sketchContainer.children].forEach((child) => child.remove());
-  for (let i = 0; i <= input * input; i++) {
-    const div = document.createElement("div");
-    div.classList.add("box");
-    sketchContainer.appendChild(div);
+  for (let i = 0; i < input; i++) {
+    const row = document.createElement("div");
+    for (let j = 0; j < input; j++) {
+      const box = document.createElement("div");
+      box.classList.add("box");
+      row.appendChild(box);
+    }
+    row.classList.add("row");
+    sketchContainer.appendChild(row);
   }
 });
