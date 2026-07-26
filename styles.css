@@ -1,0 +1,26 @@
+.main-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.sketch-container {
+  display: flex;
+  flex-wrap: wrap;
+  height: 400px;
+  width: 400px;
+  align-content: center;
+}
+
+.box {
+  height: 20px;
+  width: 20px;
+  border: 1px solid black;
+  cursor: pointer;
+}
+
+.color-box {
+  background-color: rgb(red, green, blue);
+}
