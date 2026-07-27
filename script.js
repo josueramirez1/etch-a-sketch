@@ -2,15 +2,14 @@ const sketchContainer = document.querySelector(".sketch-container");
 const changeGridBtn = document.querySelector(".change-grid-btn");
 
 function createGrid() {
-  for (let i = 0; i < 16; i++) {
-    const row = document.createElement("div");
-    for (let j = 0; j < 16; j++) {
-      const box = document.createElement("div");
-      box.classList.add("box");
-      row.appendChild(box);
-    }
-    row.classList.add("row");
-    sketchContainer.appendChild(row);
+  sketchContainerSize = 800;
+  let startingInput = 16;
+  for (let i = 0; i < startingInput * startingInput; i++) {
+    const box = document.createElement("div");
+    box.classList.add("box");
+    box.style.width = sketchContainerSize / startingInput + "px";
+    box.style.height = sketchContainerSize / startingInput + "px";
+    sketchContainer.appendChild(box);
   }
 }
 
